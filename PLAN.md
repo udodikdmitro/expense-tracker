@@ -133,17 +133,17 @@ expense-traker/
 
 **Чого навчимось:** ORM-відображення класу на таблицю, derived query methods (SQL з назви методу), JPQL.
 
-## Етап 5 — Сервіс і обробка помилок (бізнес-логіка)
+## Етап 5 — Сервіс і обробка помилок (бізнес-логіка) ✅
 
-- [ ] 5.1 `exception/ExpenseNotFoundException.java` — `RuntimeException` з повідомленням `Expense with id=X not found`.
-- [ ] 5.2 `service/ExpenseService.java` (`@Service`, репозиторій через конструктор):
+- [x] 5.1 `exception/ExpenseNotFoundException.java` — `RuntimeException` з повідомленням `Expense with id=X not found`.
+- [x] 5.2 `service/ExpenseService.java` (`@Service`, репозиторій через конструктор):
   - `findAll(category, from, to)` — якщо дати не задані, підставляє широкий діапазон; порожню категорію вважає «всі»;
   - `findById(id)` — `orElseThrow(() -> new ExpenseNotFoundException(id))`;
   - `create(expense)` — обнуляє `id` (щоб клієнт не перезаписав чужий запис) і зберігає;
   - `update(id, expense)` — знаходить існуючий, копіює поля, зберігає;
   - `delete(id)` — перевіряє існування, потім видаляє;
   - `total(category, from, to)` — викликає `sumAmount`.
-- [ ] 5.3 `@Transactional` на методах, що змінюють дані; `@Transactional(readOnly = true)` на читанні.
+- [x] 5.3 `@Transactional` на методах, що змінюють дані; `@Transactional(readOnly = true)` на читанні.
 
 **Чого навчимось:** навіщо окремий шар сервісу, впровадження залежностей через конструктор, транзакції.
 
